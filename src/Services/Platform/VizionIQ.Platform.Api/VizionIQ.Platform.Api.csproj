@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+	  <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VizionIQ.Platform.Application\VizionIQ.Platform.Application.csproj" />
+    <ProjectReference Include="..\VizionIQ.Platform.Infrastructure\VizionIQ.Platform.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

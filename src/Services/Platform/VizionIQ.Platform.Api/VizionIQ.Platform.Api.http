@@ -1,0 +1,6 @@
+@VizionIQ.Platform.Api_HostAddress = http://localhost:5288
+
+GET {{VizionIQ.Platform.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

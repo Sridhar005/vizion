@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Platform/">
+    <Project Path="src/Services/Platform/VizionIQ.Platform.Api/VizionIQ.Platform.Api.csproj" />
+    <Project Path="src/Services/Platform/VizionIQ.Platform.Application/VizionIQ.Platform.Application.csproj" />
+    <Project Path="src/Services/Platform/VizionIQ.Platform.Domain/VizionIQ.Platform.Domain.csproj" />
+    <Project Path="src/Services/Platform/VizionIQ.Platform.Infrastructure/VizionIQ.Platform.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/VizionIQ.SharedKernel/VizionIQ.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VizionIQ.SharedKernel.UnitTests/VizionIQ.SharedKernel.UnitTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,56 @@
+# .NET build output
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code
+.vscode/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Test results
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+*.trx
+
+# Logs
+logs/
+*.log
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Secrets and certificates
+secrets.json
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Local database files
+*.db
+*.db-shm
+*.db-wal
+
+# Docker overrides
+docker-compose.override.yml
+
+# Operating system
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.bak
