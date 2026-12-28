@@ -7,6 +7,7 @@ using Serilog.Formatting.Compact;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
+using Serilog.Core;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,7 +29,16 @@ builder.Host.UseSerilog((context, services, configuration) =>
             "VizionIQ.Platform.Api")
         .WriteTo.Console(
             new RenderedCompactJsonFormatter());
+
+    // Optional test sink registered through DI.
+   var testSink = services.GetService<Serilog.Core.ILogEventSink>();
+
+    if (testSink is not null)
+    {
+        configuration.WriteTo.Sink(testSink);
+    }
 });
+
 
 // OpenTelemetry Configuration
 builder.Services.AddOpenTelemetry()
