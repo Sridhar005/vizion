@@ -11,6 +11,8 @@
     <Project Path="src/Shared/VizionIQ.SharedKernel/VizionIQ.SharedKernel.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/VizionIQ.ArchitectureTests/VizionIQ.ArchitectureTests.csproj" Id="d137756d-6ac4-461b-9205-4aaedaa8c6df" />
+    <Project Path="tests/VizionIQ.Platform.Domain.UnitTests/VizionIQ.Platform.Domain.UnitTests.csproj" />
     <Project Path="tests/VizionIQ.SharedKernel.UnitTests/VizionIQ.SharedKernel.UnitTests.csproj" />
   </Folder>
 </Solution>
