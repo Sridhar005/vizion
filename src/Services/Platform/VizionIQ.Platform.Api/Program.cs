@@ -8,6 +8,13 @@ using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
 using Serilog.Core;
+using VizionIQ.Platform.Api.Authentication;
+using VizionIQ.Platform.Api.Authorization;
+using VizionIQ.Platform.Api.MultiTenancy;
+using VizionIQ.Platform.Application.Abstractions.MultiTenancy;
+using VizionIQ.Platform.Infrastructure.DependencyInjection;
+using Microsoft.AspNetCore.Authorization;
+using VizionIQ.Platform.Api.Authorization.TenantAccess;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -74,6 +81,15 @@ builder.Services.AddOpenTelemetry()
 builder.Services.AddOpenApi();
 
 builder.Services.AddProblemDetails();
+builder.Services.AddPlatformAuthentication(builder.Configuration);
+builder.Services.AddPlatformInfrastructure(builder.Configuration);
+builder.Services.AddScoped<CurrentTenant>();
+
+builder.Services.AddScoped<ICurrentTenant>(
+    sp => sp.GetRequiredService<CurrentTenant>());
+builder.Services.AddPlatformAuthorization();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IAuthorizationHandler,TenantAccessAuthorizationHandler>();
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
@@ -103,6 +119,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
 
 // Liveness
 app.MapHealthChecks("/health/live", new HealthCheckOptions
@@ -120,6 +138,7 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions
 var apiV1 = app.MapGroup("/api/v1")
     .WithGroupName("v1");
 
+// Public Platform Status Endpoint
 apiV1.MapGet("/status", () =>
 {
     return Results.Ok(new
@@ -132,6 +151,54 @@ apiV1.MapGet("/status", () =>
 })
 .WithName("GetPlatformStatus")
 .WithTags("Platform");
+
+apiV1.MapGet("/secure-status", () =>
+{
+    return Results.Ok(new
+    {
+        service = "VizionIQ.Platform.Api",
+        authenticated = true
+    });
+})
+.RequireAuthorization()
+.WithName("GetSecurePlatformStatus")
+.WithTags("Platform");
+
+apiV1.MapGet("/admin-status", () =>
+{
+    return Results.Ok(new
+    {
+        service = "VizionIQ.Platform.Api",
+        role = "PlatformAdmin",
+        status = "Authorized"
+    });
+})
+.RequireAuthorization(
+    PlatformAuthorizationPolicies.PlatformAdmin)
+.WithName("GetAdminPlatformStatus")
+.WithTags("Platform");
+
+apiV1.MapGet("/tenant-context",
+    (ICurrentTenant currentTenant) =>
+    {
+        if (!currentTenant.IsResolved ||
+            currentTenant.TenantId is null)
+        {
+            return Results.Problem(
+                statusCode: StatusCodes.Status403Forbidden,
+                title: "Tenant context not resolved.");
+        }
+
+        return Results.Ok(new
+        {
+            tenantId = currentTenant.TenantId.Value.Value,
+            resolved = true
+        });
+    })
+    .RequireAuthorization(
+        PlatformAuthorizationPolicies.TenantMember)
+    .WithName("GetTenantContext")
+    .WithTags("MultiTenancy");
 
 app.Run();
 

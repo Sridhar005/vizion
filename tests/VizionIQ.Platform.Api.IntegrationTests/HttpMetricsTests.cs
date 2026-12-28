@@ -10,8 +10,7 @@ public sealed class HttpMetricsTests
     [Fact]
     public async Task StatusEndpoint_RecordsHttpRequestDurationMetric()
     {
-        var measurements =
-            new ConcurrentBag<double>();
+        var measurements = new ConcurrentBag<double>();
 
         using var listener = new MeterListener
         {
@@ -41,12 +40,16 @@ public sealed class HttpMetricsTests
 
         using var client = factory.CreateClient();
 
-        using var response =
-            await client.GetAsync("/api/v1/status");
+        // Generate multiple requests to verify metric collection.
+        for (var i = 0; i < 5; i++)
+        {
+            using var response =
+                await client.GetAsync("/api/v1/status");
 
-        Assert.Equal(
-            HttpStatusCode.OK,
-            response.StatusCode);
+            Assert.Equal(
+                HttpStatusCode.OK,
+                response.StatusCode);
+        }
 
         Assert.Contains(
             measurements,
