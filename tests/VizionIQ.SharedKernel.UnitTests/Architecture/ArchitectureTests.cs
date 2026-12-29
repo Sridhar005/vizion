@@ -14,7 +14,7 @@ public sealed class ArchitectureTests
         "src/APIs/Tenant/VizionIQ.Tenant.Domain/VizionIQ.Tenant.Domain.csproj",
         new[] { "VizionIQ.SharedKernel" })]
     [InlineData(
-        "src/APIs/Tenant/VizionIQ.Platform.Application/VizionIQ.Platform.Application.csproj",
+        "src/APIs/Tenant/VizionIQ.Tenant.Application/VizionIQ.Tenant.Application.csproj",
         new[] { "VizionIQ.Tenant.Domain", "VizionIQ.SharedKernel" })]
     public void Project_ShouldReferenceOnlyAllowedProjects(
         string projectPath,

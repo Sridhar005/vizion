@@ -4,7 +4,7 @@
   <Folder Name="/src/APIs/" />
   <Folder Name="/src/APIs/Tenant/">
     <Project Path="src/APIs/Tenant/VizionIQ.Platform.Api/VizionIQ.Platform.Api.csproj" />
-    <Project Path="src/APIs/Tenant/VizionIQ.Platform.Application/VizionIQ.Platform.Application.csproj" />
+    <Project Path="src/APIs/Tenant/VizionIQ.Tenant.Application/VizionIQ.Tenant.Application.csproj" />
     <Project Path="src/APIs/Tenant/VizionIQ.Tenant.Domain/VizionIQ.Tenant.Domain.csproj" />
     <Project Path="src/APIs/Tenant/VizionIQ.Platform.Infrastructure/VizionIQ.Platform.Infrastructure.csproj" />
   </Folder>
