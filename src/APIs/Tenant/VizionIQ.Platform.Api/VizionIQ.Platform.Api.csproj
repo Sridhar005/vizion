@@ -28,8 +28,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\VizionIQ.Platform.Application\VizionIQ.Platform.Application.csproj" />
-    <ProjectReference Include="..\VizionIQ.Platform.Infrastructure\VizionIQ.Platform.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\APIs\Tenant\VizionIQ.Platform.Application\VizionIQ.Platform.Application.csproj" />
+    <ProjectReference Include="..\..\..\APIs\Tenant\VizionIQ.Platform.Infrastructure\VizionIQ.Platform.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

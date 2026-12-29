@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Shared\VizionIQ.SharedKernel\VizionIQ.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\common\VizionIQ.SharedKernel\VizionIQ.SharedKernel.csproj" />
   </ItemGroup>
 
 </Project>

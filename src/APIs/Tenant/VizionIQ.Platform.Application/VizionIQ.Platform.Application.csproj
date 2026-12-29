@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\VizionIQ.Platform.Domain\VizionIQ.Platform.Domain.csproj" />
-    <ProjectReference Include="..\..\..\Shared\VizionIQ.SharedKernel\VizionIQ.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\..\APIs\Tenant\VizionIQ.Platform.Domain\VizionIQ.Platform.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\common\VizionIQ.SharedKernel\VizionIQ.SharedKernel.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

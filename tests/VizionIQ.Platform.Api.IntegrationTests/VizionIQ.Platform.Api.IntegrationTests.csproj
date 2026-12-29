@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Services\Platform\VizionIQ.Platform.Api\VizionIQ.Platform.Api.csproj" />
+    <ProjectReference Include="..\..\src\APIs\Tenant\VizionIQ.Platform.Api\VizionIQ.Platform.Api.csproj" />
   </ItemGroup>
 
   <ItemGroup>

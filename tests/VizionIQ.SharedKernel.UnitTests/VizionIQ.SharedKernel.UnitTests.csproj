@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Shared\VizionIQ.SharedKernel\VizionIQ.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\libs\common\VizionIQ.SharedKernel\VizionIQ.SharedKernel.csproj" />
   </ItemGroup>
 
   <ItemGroup>

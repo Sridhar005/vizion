@@ -8,13 +8,13 @@ public sealed class ArchitectureTests
 
     [Theory]
     [InlineData(
-        "src/Shared/VizionIQ.SharedKernel/VizionIQ.SharedKernel.csproj",
+        "libs/common/VizionIQ.SharedKernel/VizionIQ.SharedKernel.csproj",
         new string[] { })]
     [InlineData(
-        "src/Services/Platform/VizionIQ.Platform.Domain/VizionIQ.Platform.Domain.csproj",
+        "src/APIs/Tenant/VizionIQ.Platform.Domain/VizionIQ.Platform.Domain.csproj",
         new[] { "VizionIQ.SharedKernel" })]
     [InlineData(
-        "src/Services/Platform/VizionIQ.Platform.Application/VizionIQ.Platform.Application.csproj",
+        "src/APIs/Tenant/VizionIQ.Platform.Application/VizionIQ.Platform.Application.csproj",
         new[] { "VizionIQ.Platform.Domain", "VizionIQ.SharedKernel" })]
     public void Project_ShouldReferenceOnlyAllowedProjects(
         string projectPath,

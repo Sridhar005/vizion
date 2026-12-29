@@ -1,15 +1,18 @@
 <Solution>
   <Folder Name="/src/" />
-  <Folder Name="/src/Services/" />
-  <Folder Name="/src/Services/Platform/">
-    <Project Path="src/Services/Platform/VizionIQ.Platform.Api/VizionIQ.Platform.Api.csproj" />
-    <Project Path="src/Services/Platform/VizionIQ.Platform.Application/VizionIQ.Platform.Application.csproj" />
-    <Project Path="src/Services/Platform/VizionIQ.Platform.Domain/VizionIQ.Platform.Domain.csproj" />
-    <Project Path="src/Services/Platform/VizionIQ.Platform.Infrastructure/VizionIQ.Platform.Infrastructure.csproj" />
+
+  <Folder Name="/src/APIs/" />
+  <Folder Name="/src/APIs/Tenant/">
+    <Project Path="src/APIs/Tenant/VizionIQ.Platform.Api/VizionIQ.Platform.Api.csproj" />
+    <Project Path="src/APIs/Tenant/VizionIQ.Platform.Application/VizionIQ.Platform.Application.csproj" />
+    <Project Path="src/APIs/Tenant/VizionIQ.Platform.Domain/VizionIQ.Platform.Domain.csproj" />
+    <Project Path="src/APIs/Tenant/VizionIQ.Platform.Infrastructure/VizionIQ.Platform.Infrastructure.csproj" />
   </Folder>
-  <Folder Name="/src/Shared/">
-    <Project Path="src/Shared/VizionIQ.SharedKernel/VizionIQ.SharedKernel.csproj" />
-  </Folder>
+
+  <Folder Name="/libs/common/">
+  <Project Path="libs/common/VizionIQ.SharedKernel/VizionIQ.SharedKernel.csproj" />
+</Folder>
+
   <Folder Name="/tests/">
     <Project Path="tests/VizionIQ.ArchitectureTests/VizionIQ.ArchitectureTests.csproj" Id="d137756d-6ac4-461b-9205-4aaedaa8c6df" />
     <Project Path="tests/VizionIQ.Platform.Api.IntegrationTests/VizionIQ.Platform.Api.IntegrationTests.csproj" />
