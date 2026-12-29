@@ -11,11 +11,11 @@ public sealed class ArchitectureTests
         "libs/common/VizionIQ.SharedKernel/VizionIQ.SharedKernel.csproj",
         new string[] { })]
     [InlineData(
-        "src/APIs/Tenant/VizionIQ.Platform.Domain/VizionIQ.Platform.Domain.csproj",
+        "src/APIs/Tenant/VizionIQ.Tenant.Domain/VizionIQ.Tenant.Domain.csproj",
         new[] { "VizionIQ.SharedKernel" })]
     [InlineData(
         "src/APIs/Tenant/VizionIQ.Platform.Application/VizionIQ.Platform.Application.csproj",
-        new[] { "VizionIQ.Platform.Domain", "VizionIQ.SharedKernel" })]
+        new[] { "VizionIQ.Tenant.Domain", "VizionIQ.SharedKernel" })]
     public void Project_ShouldReferenceOnlyAllowedProjects(
         string projectPath,
         string[] allowedReferences)

@@ -2,7 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\APIs\Tenant\VizionIQ.Platform.Application\VizionIQ.Platform.Application.csproj" />
-    <ProjectReference Include="..\..\..\APIs\Tenant\VizionIQ.Platform.Domain\VizionIQ.Platform.Domain.csproj" />
+    <ProjectReference Include="..\VizionIQ.Tenant.Domain\VizionIQ.Tenant.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
