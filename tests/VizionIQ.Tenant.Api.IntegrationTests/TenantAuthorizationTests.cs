@@ -1,11 +1,12 @@
+using TenantEntity = global::VizionIQ.Tenant.Domain.Tenants.Tenant;
 using System.Net;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using VizionIQ.Platform.Domain.Tenants;
-using VizionIQ.Platform.Domain.Tenants.Memberships;
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Domain.Tenants;
+using VizionIQ.Tenant.Domain.Tenants.Memberships;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using VizionIQ.Platform.Infrastructure.Persistence;
 
 namespace VizionIQ.Platform.Api.IntegrationTests;
@@ -54,12 +55,12 @@ public sealed class TenantAuthorizationTests
 
         try
         {
-            db.Tenants.Add(Tenant.Create(
+            db.Tenants.Add(TenantEntity.Create(
                 tenantA,
                 $"TenantA-{Guid.NewGuid():N}",
                 DateTimeOffset.UtcNow));
 
-            db.Tenants.Add(Tenant.Create(
+            db.Tenants.Add(TenantEntity.Create(
                 tenantB,
                 $"TenantB-{Guid.NewGuid():N}",
                 DateTimeOffset.UtcNow));
@@ -287,7 +288,7 @@ public async Task InactiveMembership_ReturnsForbidden()
 
     try
     {
-        db.Tenants.Add(Tenant.Create(
+        db.Tenants.Add(TenantEntity.Create(
             tenantId,
             $"InactiveTest-{Guid.NewGuid():N}",
             DateTimeOffset.UtcNow));

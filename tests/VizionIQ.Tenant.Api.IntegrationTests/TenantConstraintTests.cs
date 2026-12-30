@@ -1,8 +1,9 @@
+using TenantEntity = global::VizionIQ.Tenant.Domain.Tenants.Tenant;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
-using VizionIQ.Platform.Domain.Tenants;
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Domain.Tenants;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using VizionIQ.Platform.Infrastructure.Persistence;
 
 namespace VizionIQ.Platform.Api.IntegrationTests;
@@ -32,7 +33,7 @@ public sealed class TenantConstraintTests
         var tenantName =
             $"UniqueTest-{Guid.NewGuid():N}";
 
-        var firstTenant = Tenant.Create(
+        var firstTenant = TenantEntity.Create(
             TenantId.New(),
             tenantName,
             DateTimeOffset.UtcNow);
@@ -43,7 +44,7 @@ public sealed class TenantConstraintTests
 
         dbContext.ChangeTracker.Clear();
 
-        var duplicateTenant = Tenant.Create(
+        var duplicateTenant = TenantEntity.Create(
             TenantId.New(),
             tenantName,
             DateTimeOffset.UtcNow);

@@ -11,8 +11,8 @@ using Serilog.Core;
 using VizionIQ.Platform.Api.Authentication;
 using VizionIQ.Platform.Api.Authorization;
 using VizionIQ.Platform.Api.MultiTenancy;
-using VizionIQ.Platform.Application.Abstractions.MultiTenancy;
-using VizionIQ.Platform.Infrastructure.DependencyInjection;
+using VizionIQ.Tenant.Application.Abstractions.MultiTenancy;
+using VizionIQ.Tenant.Infrastructure.DependencyInjection;
 using Microsoft.AspNetCore.Authorization;
 using VizionIQ.Platform.Api.Authorization.TenantAccess;
 

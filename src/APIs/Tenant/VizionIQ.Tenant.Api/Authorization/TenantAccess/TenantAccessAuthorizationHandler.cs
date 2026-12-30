@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using VizionIQ.Platform.Api.MultiTenancy;
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using VizionIQ.Platform.Infrastructure.Persistence;
 
 namespace VizionIQ.Platform.Api.Authorization.TenantAccess;

@@ -1,4 +1,4 @@
-﻿namespace VizionIQ.Platform.Infrastructure;
+﻿namespace VizionIQ.Tenant.Infrastructure;
 
 public class Class1
 {

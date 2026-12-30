@@ -1,7 +1,8 @@
+using TenantEntity = global::VizionIQ.Tenant.Domain.Tenants.Tenant;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using VizionIQ.Platform.Domain.Tenants;
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Domain.Tenants;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using VizionIQ.Platform.Infrastructure.Persistence;
 
 namespace VizionIQ.Platform.Api.IntegrationTests;
@@ -35,7 +36,7 @@ public sealed class TenantPersistenceTests
         var tenantName =
             $"IntegrationTest-{Guid.NewGuid():N}";
 
-        var tenant = Tenant.Create(
+        var tenant = TenantEntity.Create(
             tenantId,
             tenantName,
             DateTimeOffset.UtcNow);

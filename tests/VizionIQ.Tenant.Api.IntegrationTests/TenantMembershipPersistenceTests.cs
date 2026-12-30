@@ -1,8 +1,9 @@
+using TenantEntity = global::VizionIQ.Tenant.Domain.Tenants.Tenant;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using VizionIQ.Platform.Domain.Tenants;
-using VizionIQ.Platform.Domain.Tenants.Memberships;
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Domain.Tenants;
+using VizionIQ.Tenant.Domain.Tenants.Memberships;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using VizionIQ.Platform.Infrastructure.Persistence;
 
 namespace VizionIQ.Platform.Api.IntegrationTests;
@@ -31,7 +32,7 @@ public sealed class TenantMembershipPersistenceTests
         await using (var transaction =
             await dbContext.Database.BeginTransactionAsync())
         {
-            var tenant = Tenant.Create(
+            var tenant = TenantEntity.Create(
                 tenantId,
                 $"MembershipTest-{Guid.NewGuid():N}",
                 DateTimeOffset.UtcNow);

@@ -1,7 +1,8 @@
-using VizionIQ.Platform.Domain.Tenants;
-using VizionIQ.Platform.Domain.Tenants.Events;
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using TenantEntity = global::VizionIQ.Tenant.Domain.Tenants.Tenant;
+using VizionIQ.Tenant.Domain.Tenants.Events;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using VizionIQ.SharedKernel.Domain.Exceptions;
+using VizionIQ.Tenant.Domain.Tenants;
 
 namespace VizionIQ.Platform.Domain.UnitTests.Tenants;
 
@@ -12,7 +13,7 @@ public sealed class TenantTests
     {
         var id = TenantId.New();
 
-        var tenant = Tenant.Create(
+        var tenant = TenantEntity.Create(
             id,
             "Hyderabad Security",
             DateTimeOffset.UtcNow);
@@ -25,7 +26,7 @@ public sealed class TenantTests
     [Fact]
     public void Create_ShouldTrimTenantName()
     {
-        var tenant = Tenant.Create(
+        var tenant = TenantEntity.Create(
             TenantId.New(),
             "  Hyderabad Security  ",
             DateTimeOffset.UtcNow);
@@ -41,7 +42,7 @@ public sealed class TenantTests
         string? name)
     {
         var exception = Assert.Throws<DomainException>(
-            () => Tenant.Create(
+            () => TenantEntity.Create(
                 TenantId.New(),
                 name!,
                 DateTimeOffset.UtcNow));
@@ -52,10 +53,10 @@ public sealed class TenantTests
     [Fact]
     public void Create_WithNameExceedingMaxLength_ShouldThrow()
     {
-        var name = new string('A', Tenant.MaxNameLength + 1);
+        var name = new string('A', TenantEntity.MaxNameLength + 1);
 
         var exception = Assert.Throws<DomainException>(
-            () => Tenant.Create(
+            () => TenantEntity.Create(
                 TenantId.New(),
                 name,
                 DateTimeOffset.UtcNow));
@@ -66,9 +67,9 @@ public sealed class TenantTests
     [Fact]
     public void Create_WithMaxLengthName_ShouldSucceed()
     {
-        var name = new string('A', Tenant.MaxNameLength);
+        var name = new string('A', TenantEntity.MaxNameLength);
 
-        var tenant = Tenant.Create(
+        var tenant = TenantEntity.Create(
             TenantId.New(),
             name,
             DateTimeOffset.UtcNow);
@@ -80,7 +81,7 @@ public sealed class TenantTests
     public void Create_WithDefaultTenantId_ShouldThrow()
     {
         var exception = Assert.Throws<DomainException>(
-            () => Tenant.Create(
+            () => TenantEntity.Create(
                 default,
                 "Valid Tenant",
                 DateTimeOffset.UtcNow));
@@ -94,7 +95,7 @@ public sealed class TenantTests
         var id = TenantId.New();
         var occurredOn = DateTimeOffset.UtcNow;
 
-        var tenant = Tenant.Create(
+        var tenant = TenantEntity.Create(
             id,
             "Hyderabad Security",
             occurredOn);
@@ -177,9 +178,9 @@ public sealed class TenantTests
             second => Assert.IsType<TenantActivatedDomainEvent>(second));
     }
 
-    private static Tenant CreateTenant()
+    private static TenantEntity CreateTenant()
     {
-        return Tenant.Create(
+        return TenantEntity.Create(
             TenantId.New(),
             "Test Tenant",
             DateTimeOffset.UtcNow);

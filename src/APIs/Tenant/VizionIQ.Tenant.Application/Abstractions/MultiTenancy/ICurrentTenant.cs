@@ -1,6 +1,6 @@
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 
-namespace VizionIQ.Platform.Application.Abstractions.MultiTenancy;
+namespace VizionIQ.Tenant.Application.Abstractions.MultiTenancy;
 
 public interface ICurrentTenant
 {

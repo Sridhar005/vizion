@@ -1,4 +1,4 @@
-namespace VizionIQ.Platform.Domain.Tenants;
+namespace VizionIQ.Tenant.Domain.Tenants;
 
 public enum TenantStatus
 {

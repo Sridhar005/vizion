@@ -3,7 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using VizionIQ.Platform.Infrastructure.Persistence;
 
-namespace VizionIQ.Platform.Infrastructure.DependencyInjection;
+namespace VizionIQ.Tenant.Infrastructure.DependencyInjection;
 
 public static class InfrastructureServiceCollectionExtensions
 {

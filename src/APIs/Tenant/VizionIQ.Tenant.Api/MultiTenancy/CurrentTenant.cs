@@ -1,5 +1,5 @@
-using VizionIQ.Platform.Application.Abstractions.MultiTenancy;
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Application.Abstractions.MultiTenancy;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 
 namespace VizionIQ.Platform.Api.MultiTenancy;
 

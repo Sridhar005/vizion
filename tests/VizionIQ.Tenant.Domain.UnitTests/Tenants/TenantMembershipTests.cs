@@ -1,5 +1,5 @@
-using VizionIQ.Platform.Domain.Tenants.Memberships;
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Domain.Tenants.Memberships;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using VizionIQ.SharedKernel.Domain.Exceptions;
 
 namespace VizionIQ.Platform.Domain.UnitTests.Tenants;

@@ -1,7 +1,7 @@
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using VizionIQ.SharedKernel.Domain.Events;
 
-namespace VizionIQ.Platform.Domain.Tenants.Events;
+namespace VizionIQ.Tenant.Domain.Tenants.Events;
 
 public sealed record TenantCreatedDomainEvent(
     Guid EventId,

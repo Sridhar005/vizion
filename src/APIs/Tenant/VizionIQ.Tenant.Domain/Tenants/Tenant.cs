@@ -1,9 +1,9 @@
-using VizionIQ.Platform.Domain.Tenants.Events;
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Domain.Tenants.Events;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using VizionIQ.SharedKernel.Domain.Entities;
 using VizionIQ.SharedKernel.Domain.Exceptions;
 
-namespace VizionIQ.Platform.Domain.Tenants;
+namespace VizionIQ.Tenant.Domain.Tenants;
 
 public sealed class Tenant : AggregateRoot<TenantId>
 {

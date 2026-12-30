@@ -1,4 +1,4 @@
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 
 namespace VizionIQ.Platform.Domain.UnitTests.Tenants.ValueObjects;
 

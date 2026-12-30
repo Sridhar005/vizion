@@ -1,12 +1,14 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using VizionIQ.Platform.Domain.Tenants;
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
+using TenantEntity = global::VizionIQ.Tenant.Domain.Tenants.Tenant;
 
 namespace VizionIQ.Platform.Infrastructure.Persistence.Configurations;
-public sealed class TenantConfiguration : IEntityTypeConfiguration<Tenant>
+
+public sealed class TenantConfiguration
+    : IEntityTypeConfiguration<TenantEntity>
 {
-    public void Configure(EntityTypeBuilder<Tenant> builder)
+    public void Configure(EntityTypeBuilder<TenantEntity> builder)
     {
         builder.ToTable("tenants", "platform");
 
@@ -19,7 +21,7 @@ public sealed class TenantConfiguration : IEntityTypeConfiguration<Tenant>
             .ValueGeneratedNever();
 
         builder.Property(x => x.Name)
-            .HasMaxLength(Tenant.MaxNameLength)
+            .HasMaxLength(TenantEntity.MaxNameLength)
             .IsRequired();
 
         builder.Property(x => x.Status)

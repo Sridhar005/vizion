@@ -1,7 +1,7 @@
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using VizionIQ.SharedKernel.Domain.Exceptions;
 
-namespace VizionIQ.Platform.Domain.Tenants.Memberships;
+namespace VizionIQ.Tenant.Domain.Tenants.Memberships;
 
 public sealed class TenantMembership
 {

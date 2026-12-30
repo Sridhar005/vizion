@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using VizionIQ.Platform.Domain.Tenants;
-using VizionIQ.Platform.Domain.Tenants.Memberships;
-using VizionIQ.Platform.Domain.Tenants.ValueObjects;
+using TenantEntity = global::VizionIQ.Tenant.Domain.Tenants.Tenant;
+using VizionIQ.Tenant.Domain.Tenants.Memberships;
+using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 
-namespace VizionIQ.Platform.Infrastructure.Persistence.Configurations;
+namespace VizionIQ.Tenant.Infrastructure.Persistence.Configurations;
 
 public sealed class TenantMembershipConfiguration
     : IEntityTypeConfiguration<TenantMembership>
@@ -39,7 +39,7 @@ public sealed class TenantMembershipConfiguration
 
         builder.HasIndex(x => x.UserId);
 
-        builder.HasOne<Tenant>()
+        builder.HasOne<TenantEntity>()
             .WithMany()
             .HasForeignKey(x => x.TenantId)
             .OnDelete(DeleteBehavior.Restrict);

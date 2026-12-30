@@ -1,4 +1,4 @@
-namespace VizionIQ.Platform.Domain.Tenants.ValueObjects;
+namespace VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 
 public readonly record struct TenantId
 {
