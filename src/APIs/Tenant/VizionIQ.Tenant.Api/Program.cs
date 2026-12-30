@@ -113,7 +113,7 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference(options =>
     {
         options
-            .WithTitle("VizionIQ Platform API")
+            .WithTitle("VizionIQ Tenant API")
             .WithTheme(ScalarTheme.BluePlanet);
     });
 }
