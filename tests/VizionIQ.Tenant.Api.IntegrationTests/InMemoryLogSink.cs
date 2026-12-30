@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using Serilog.Core;
 using Serilog.Events;
 
-namespace VizionIQ.Platform.Api.IntegrationTests;
+namespace VizionIQ.Tenant.Api.IntegrationTests;
 
 public sealed class InMemoryLogSink : ILogEventSink
 {

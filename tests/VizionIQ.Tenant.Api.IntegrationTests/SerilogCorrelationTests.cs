@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog.Core;
 
-namespace VizionIQ.Platform.Api.IntegrationTests;
+namespace VizionIQ.Tenant.Api.IntegrationTests;
 
 public sealed class SerilogCorrelationTests
 {

@@ -8,7 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using VizionIQ.Tenant.Infrastructure.Persistence;
 
-namespace VizionIQ.Platform.Api.IntegrationTests;
+namespace VizionIQ.Tenant.Api.IntegrationTests;
 
 public sealed class PlatformDatabaseTestFactory
     : WebApplicationFactory<Program>

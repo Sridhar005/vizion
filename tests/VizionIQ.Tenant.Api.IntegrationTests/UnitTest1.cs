@@ -1,4 +1,4 @@
-﻿namespace VizionIQ.Platform.Api.IntegrationTests;
+namespace VizionIQ.Tenant.Api.IntegrationTests;
 
 public class UnitTest1
 {

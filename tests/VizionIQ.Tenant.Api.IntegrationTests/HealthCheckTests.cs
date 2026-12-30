@@ -1,7 +1,7 @@
 using System.Net;
 using Microsoft.AspNetCore.Mvc.Testing;
 
-namespace VizionIQ.Platform.Api.IntegrationTests;
+namespace VizionIQ.Tenant.Api.IntegrationTests;
 
 public sealed class HealthCheckTests
 {

@@ -33,7 +33,7 @@ builder.Host.UseSerilog((context, services, configuration) =>
         .Enrich.FromLogContext()
         .Enrich.WithProperty(
             "ServiceName",
-            "VizionIQ.Platform.Api")
+            "VizionIQ.Tenant.Api")
         .WriteTo.Console(
             new RenderedCompactJsonFormatter());
 
@@ -52,7 +52,7 @@ builder.Services.AddOpenTelemetry()
     .ConfigureResource(resource =>
     {
         resource.AddService(
-            serviceName: "VizionIQ.Platform.Api",
+            serviceName: "VizionIQ.Tenant.Api",
             serviceVersion: "1.0.0");
     })
     .WithTracing(tracing =>
@@ -143,7 +143,7 @@ apiV1.MapGet("/status", () =>
 {
     return Results.Ok(new
     {
-        service = "VizionIQ.Platform.Api",
+        service = "VizionIQ.Tenant.Api",
         version = "v1",
         status = "Running",
         timestamp = DateTimeOffset.UtcNow
@@ -156,7 +156,7 @@ apiV1.MapGet("/secure-status", () =>
 {
     return Results.Ok(new
     {
-        service = "VizionIQ.Platform.Api",
+        service = "VizionIQ.Tenant.Api",
         authenticated = true
     });
 })
@@ -168,7 +168,7 @@ apiV1.MapGet("/admin-status", () =>
 {
     return Results.Ok(new
     {
-        service = "VizionIQ.Platform.Api",
+        service = "VizionIQ.Tenant.Api",
         role = "PlatformAdmin",
         status = "Authorized"
     });

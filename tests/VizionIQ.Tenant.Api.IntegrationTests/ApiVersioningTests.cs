@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
 
-namespace VizionIQ.Platform.Api.IntegrationTests;
+namespace VizionIQ.Tenant.Api.IntegrationTests;
 
 public sealed class ApiVersioningTests
 {
@@ -23,7 +23,7 @@ public sealed class ApiVersioningTests
             .ReadFromJsonAsync<PlatformStatusResponse>();
 
         Assert.NotNull(result);
-        Assert.Equal("VizionIQ.Platform.Api", result.Service);
+        Assert.Equal("VizionIQ.Tenant.Api", result.Service);
         Assert.Equal("v1", result.Version);
         Assert.Equal("Running", result.Status);
     }

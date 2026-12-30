@@ -7,7 +7,7 @@ using VizionIQ.Tenant.Domain.Tenants.Memberships;
 using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using VizionIQ.Tenant.Infrastructure.Persistence;
 
-namespace VizionIQ.Platform.Api.IntegrationTests;
+namespace VizionIQ.Tenant.Api.IntegrationTests;
 
 public sealed class TenantMembershipConstraintTests
 {

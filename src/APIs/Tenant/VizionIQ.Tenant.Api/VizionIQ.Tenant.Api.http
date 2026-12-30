@@ -1,0 +1,9 @@
+@VizionIQ.Tenant.Api_HostAddress = https://localhost:7077
+
+### Liveness
+GET {{VizionIQ.Tenant.Api_HostAddress}}/health/live
+Accept: application/json
+
+### Readiness
+GET {{VizionIQ.Tenant.Api_HostAddress}}/health/ready
+Accept: application/json
