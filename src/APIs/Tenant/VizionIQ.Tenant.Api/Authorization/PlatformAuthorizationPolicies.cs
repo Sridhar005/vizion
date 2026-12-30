@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
-using VizionIQ.Platform.Api.Authorization.TenantAccess;
+using VizionIQ.Tenant.Api.Authorization.TenantAccess;
 
-namespace VizionIQ.Platform.Api.Authorization;
+namespace VizionIQ.Tenant.Api.Authorization;
 
 public static class PlatformAuthorizationPolicies
 {

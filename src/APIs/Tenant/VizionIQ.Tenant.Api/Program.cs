@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using VizionIQ.Platform.Api.ExceptionHandling;
+using VizionIQ.Tenant.Api.ExceptionHandling;
 using Scalar.AspNetCore;
 using Serilog;
 using Serilog.Formatting.Compact;
@@ -8,13 +8,13 @@ using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
 using Serilog.Core;
-using VizionIQ.Platform.Api.Authentication;
-using VizionIQ.Platform.Api.Authorization;
-using VizionIQ.Platform.Api.MultiTenancy;
+using VizionIQ.Tenant.Api.Authentication;
+using VizionIQ.Tenant.Api.Authorization;
+using VizionIQ.Tenant.Api.MultiTenancy;
 using VizionIQ.Tenant.Application.Abstractions.MultiTenancy;
 using VizionIQ.Tenant.Infrastructure.DependencyInjection;
 using Microsoft.AspNetCore.Authorization;
-using VizionIQ.Platform.Api.Authorization.TenantAccess;
+using VizionIQ.Tenant.Api.Authorization.TenantAccess;
 
 var builder = WebApplication.CreateBuilder(args);
 

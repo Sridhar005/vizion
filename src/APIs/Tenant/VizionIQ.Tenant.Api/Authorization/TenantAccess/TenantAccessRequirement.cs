@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 
-namespace VizionIQ.Platform.Api.Authorization.TenantAccess;
+namespace VizionIQ.Tenant.Api.Authorization.TenantAccess;
 
 public sealed class TenantAccessRequirement
     : IAuthorizationRequirement

@@ -1,4 +1,4 @@
-namespace VizionIQ.Platform.Api.Authentication;
+namespace VizionIQ.Tenant.Api.Authentication;
 
 public sealed class EntraIdOptions
 {

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
-namespace VizionIQ.Platform.Api.Authentication;
+namespace VizionIQ.Tenant.Api.Authentication;
 
 public static class AuthenticationExtensions
 {

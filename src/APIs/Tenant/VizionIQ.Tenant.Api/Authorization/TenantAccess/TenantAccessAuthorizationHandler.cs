@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
-using VizionIQ.Platform.Api.MultiTenancy;
+using VizionIQ.Tenant.Api.MultiTenancy;
 using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using VizionIQ.Tenant.Infrastructure.Persistence;
 
-namespace VizionIQ.Platform.Api.Authorization.TenantAccess;
+namespace VizionIQ.Tenant.Api.Authorization.TenantAccess;
 
 public sealed class TenantAccessAuthorizationHandler(
     IHttpContextAccessor httpContextAccessor,

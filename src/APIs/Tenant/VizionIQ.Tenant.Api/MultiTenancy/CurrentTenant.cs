@@ -1,7 +1,7 @@
 using VizionIQ.Tenant.Application.Abstractions.MultiTenancy;
 using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 
-namespace VizionIQ.Platform.Api.MultiTenancy;
+namespace VizionIQ.Tenant.Api.MultiTenancy;
 
 public sealed class CurrentTenant : ICurrentTenant
 {
