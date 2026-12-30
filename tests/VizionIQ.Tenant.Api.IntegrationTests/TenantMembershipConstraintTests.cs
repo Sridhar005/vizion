@@ -5,7 +5,7 @@ using Npgsql;
 using VizionIQ.Tenant.Domain.Tenants;
 using VizionIQ.Tenant.Domain.Tenants.Memberships;
 using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
-using VizionIQ.Platform.Infrastructure.Persistence;
+using VizionIQ.Tenant.Infrastructure.Persistence;
 
 namespace VizionIQ.Platform.Api.IntegrationTests;
 

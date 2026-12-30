@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using VizionIQ.Tenant.Domain.Tenants.ValueObjects;
 using TenantEntity = global::VizionIQ.Tenant.Domain.Tenants.Tenant;
 
-namespace VizionIQ.Platform.Infrastructure.Persistence.Configurations;
+namespace VizionIQ.Tenant.Infrastructure.Persistence.Configurations;
 
 public sealed class TenantConfiguration
     : IEntityTypeConfiguration<TenantEntity>

@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace VizionIQ.Platform.Infrastructure.Persistence.Migrations;
+namespace VizionIQ.Tenant.Infrastructure.Persistence.Migrations;
 
 /// <inheritdoc />
 public partial class InitialPlatformSchema : Migration

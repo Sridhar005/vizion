@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using TenantEntity = global::VizionIQ.Tenant.Domain.Tenants.Tenant;
 using VizionIQ.Tenant.Domain.Tenants.Memberships;
 
-namespace VizionIQ.Platform.Infrastructure.Persistence;
+namespace VizionIQ.Tenant.Infrastructure.Persistence;
 
 public sealed class PlatformDbContext(
     DbContextOptions<PlatformDbContext> options)

@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using VizionIQ.Platform.Infrastructure.Persistence;
+using VizionIQ.Tenant.Infrastructure.Persistence;
 
 namespace VizionIQ.Tenant.Infrastructure.DependencyInjection;
 

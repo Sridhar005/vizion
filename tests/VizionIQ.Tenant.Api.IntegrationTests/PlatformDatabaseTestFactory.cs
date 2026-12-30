@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using VizionIQ.Platform.Infrastructure.Persistence;
+using VizionIQ.Tenant.Infrastructure.Persistence;
 
 namespace VizionIQ.Platform.Api.IntegrationTests;
 
