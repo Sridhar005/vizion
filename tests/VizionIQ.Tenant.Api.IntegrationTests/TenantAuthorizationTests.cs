@@ -351,4 +351,88 @@ public async Task TenantEndpoint_WithoutAuthentication_ReturnsUnauthorized()
         HttpStatusCode.Unauthorized,
         response.StatusCode);
 }
+
+[Trait("Category", "Database")]
+[Fact]
+public async Task SuspendedTenant_ReturnsForbidden()
+{
+    await using var factory =
+        new PlatformDatabaseTestFactory()
+            .WithWebHostBuilder(builder =>
+            {
+                builder.ConfigureTestServices(services =>
+                {
+                    services.AddAuthentication("Test")
+                        .AddScheme<
+                            AuthenticationSchemeOptions,
+                            TestAuthenticationHandler>(
+                            "Test",
+                            _ => { });
+
+                    services.PostConfigure<AuthenticationOptions>(
+                        options =>
+                        {
+                            options.DefaultAuthenticateScheme = "Test";
+                            options.DefaultChallengeScheme = "Test";
+                            options.DefaultForbidScheme = "Test";
+                        });
+                });
+            });
+
+    var tenantId = TenantId.New();
+    var userId = Guid.NewGuid();
+
+    using var scope = factory.Services.CreateScope();
+
+    var db = scope.ServiceProvider
+        .GetRequiredService<PlatformDbContext>();
+
+    Assert.Equal(
+        "vizioniq_test",
+        db.Database.GetDbConnection().Database);
+
+    try
+    {
+        var tenant = TenantEntity.Create(
+            tenantId,
+            $"SuspendedTest-{Guid.NewGuid():N}",
+            DateTimeOffset.UtcNow);
+
+        tenant.Suspend(DateTimeOffset.UtcNow);
+
+        db.Tenants.Add(tenant);
+
+        db.TenantMemberships.Add(
+            TenantMembership.Create(tenantId, userId));
+
+        await db.SaveChangesAsync();
+
+        using var client = factory.CreateClient();
+
+        client.DefaultRequestHeaders.Add(
+            "X-Test-UserId",
+            userId.ToString("D"));
+
+        client.DefaultRequestHeaders.Add(
+            "X-Tenant-Id",
+            tenantId.Value.ToString("D"));
+
+        using var response =
+            await client.GetAsync("/api/v1/tenant-context");
+
+        Assert.Equal(
+            HttpStatusCode.Forbidden,
+            response.StatusCode);
+    }
+    finally
+    {
+        await db.TenantMemberships
+            .Where(x => x.TenantId == tenantId)
+            .ExecuteDeleteAsync();
+
+        await db.Tenants
+            .Where(x => x.Id == tenantId)
+            .ExecuteDeleteAsync();
+    }
+}
 }
